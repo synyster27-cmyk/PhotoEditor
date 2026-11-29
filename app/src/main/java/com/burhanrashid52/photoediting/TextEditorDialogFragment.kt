@@ -116,6 +116,7 @@ class TextEditorDialogFragment : DialogFragment() {
                 }
             }
         })
+        mAddTextEditText.setTypeface(fontTypes[mFontIndex], Typeface.BOLD)
 
 
         addTextColorPickerRecyclerView.adapter = colorPickerAdapter
@@ -134,7 +135,8 @@ class TextEditorDialogFragment : DialogFragment() {
             val inputText = mAddTextEditText.text.toString()
             val textEditorListener = mTextEditorListener
             if (inputText.isNotEmpty() && textEditorListener != null) {
-                textEditorListener.onDone(inputText, mColorCode)
+                                    textEditorListener.onDone(inputText, mColorCode, mOutlineColorCode, mFontIndex)
+
             }
         }
     }
