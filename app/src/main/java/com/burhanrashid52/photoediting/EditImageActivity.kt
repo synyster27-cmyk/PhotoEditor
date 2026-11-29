@@ -521,14 +521,22 @@ class EditImageActivity : BaseActivity(), OnPhotoEditorListener, View.OnClickLis
         val textEditorDialogFragment = TextEditorDialogFragment.show(this)
         textEditorDialogFragment.setOnTextEditorListener(object :
             TextEditorDialogFragment.TextEditorListener {
-            override fun onDone(inputText: String, colorCode: Int) {
-                val styleBuilder = TextStyleBuilder()
-                styleBuilder.withTextColor(colorCode)
-                mPhotoEditor.addText(
-                    text = inputText,
-                    styleBuilder = styleBuilder,
-                    position = position
-                )
+                                override fun onDone(
+                        inputText: String,
+                        colorCode: Int,
+                        outlineColorCode: Int,
+                        fontIndex: Int
+                    ) {
+                        val styleBuilder = TextStyleBuilder()
+                        styleBuilder.withTextColor(colorCode)
+                        styleBuilder.withOutlineColor(outlineColorCode)
+                        styleBuilder.withFontIndex(fontIndex)
+                        mPhotoEditor.addText(
+                            text = inputText,
+                            styleBuilder = styleBuilder,
+                            position = position
+                        )
+
                 mTxtCurrentTool.setText(R.string.label_text)
             }
         })
