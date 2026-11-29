@@ -119,16 +119,27 @@ internal class PhotoEditorImpl @SuppressLint("ClickableViewAccessibility") const
             inputTextView.text = inputText
             
         styleBuilder?.applyStyle(inputTextView)
-        if (inputTextView is MemeTextView && styleBuilder != null) {
-            styleBuilder.outlineColor?.let { strokeColor: Int -> inputTextView.setStrokeColor(strokeColor) }
-            val fontTypes = arrayOf(Typeface.SANS_SERIF, Typeface.SERIF, Typeface.MONOSPACE)
-            val safeIndex = styleBuilder.fontIndex.coerceIn(0, fontTypes.lastIndex)
-            inputTextView.setTypeface(fontTypes[safeIndex], Typeface.BOLD)
+        val inputTextView = view.findViewById<TextView>(R.id.tvPhotoEditorText)
+if (inputTextView != null &&
+    viewState.containsAddedView(view) &&
+    !TextUtils.isEmpty(inputText)
+) {
+    inputTextView.text = inputText
+    styleBuilder?.applyStyle(inputTextView)
+    if (inputTextView is MemeTextView && styleBuilder != null) {
+        styleBuilder.outlineColor?.let { strokeColor: Int ->
+            inputTextView.setStrokeColor(strokeColor)
         }
-
-            mGraphicManager.updateView(view)
-        }
+        val fontTypes = arrayOf(
+            Typeface.SANS_SERIF,
+            Typeface.SERIF,
+            Typeface.MONOSPACE
+        )
+        val safeIndex = styleBuilder.fontIndex.coerceIn(0, fontTypes.lastIndex)
+        inputTextView.setTypeface(fontTypes[safeIndex], Typeface.BOLD)
     }
+    mGraphicManager.updateView(view)
+        }
 
     override fun addEmoji(emojiName: String) {
         addEmoji(null, emojiName)
