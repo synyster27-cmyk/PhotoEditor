@@ -267,8 +267,6 @@ open class TextStyleBuilder {
 
     }
 }
-    }
-
     var outlineColor: Int? = null
         private set
 
