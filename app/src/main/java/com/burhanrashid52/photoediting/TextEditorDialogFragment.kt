@@ -83,14 +83,40 @@ class TextEditorDialogFragment : DialogFragment() {
         addTextColorPickerRecyclerView.layoutManager = layoutManager
         addTextColorPickerRecyclerView.setHasFixedSize(true)
         val colorPickerAdapter = ColorPickerAdapter(activity)
+        val fontNames = arrayOf("Sans", "Serif", "Mono")
+        val fontTypes = arrayOf(Typeface.SANS_SERIF, Typeface.SERIF, Typeface.MONOSPACE)
+
+        val btnFontStyle: Button = view.findViewById(R.id.btn_font_style)
+        val btnColorFill: Button = view.findViewById(R.id.btn_color_fill)
+        val btnColorOutline: Button = view.findViewById(R.id.btn_color_outline)
+
+        btnFontStyle.setOnClickListener {
+            mFontIndex = (mFontIndex + 1) % fontTypes.size
+            btnFontStyle.text = "Font: ${fontNames[mFontIndex]}"
+            mAddTextEditText.setTypeface(fontTypes[mFontIndex], Typeface.BOLD)
+        }
+
+        btnColorFill.setOnClickListener {
+            mEditingOutline = false
+        }
+
+        btnColorOutline.setOnClickListener {
+            mEditingOutline = true
+        }
+
 
         //This listener will change the text color when clicked on any color from picker
-        colorPickerAdapter.setOnColorPickerClickListener(object : OnColorPickerClickListener {
+                colorPickerAdapter.setOnColorPickerClickListener(object : OnColorPickerClickListener {
             override fun onColorPickerClickListener(colorCode: Int) {
-                mColorCode = colorCode
-                mAddTextEditText.setTextColor(colorCode)
+                if (mEditingOutline) {
+                    mOutlineColorCode = colorCode
+                } else {
+                    mColorCode = colorCode
+                    mAddTextEditText.setTextColor(colorCode)
+                }
             }
         })
+
 
         addTextColorPickerRecyclerView.adapter = colorPickerAdapter
 
