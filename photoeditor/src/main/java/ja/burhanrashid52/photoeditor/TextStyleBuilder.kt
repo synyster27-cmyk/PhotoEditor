@@ -266,7 +266,6 @@ open class TextStyleBuilder {
         BORDER("Border");
 
     }
-}
     var outlineColor: Int? = null
         private set
 
