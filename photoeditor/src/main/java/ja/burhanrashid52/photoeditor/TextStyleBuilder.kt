@@ -267,3 +267,21 @@ open class TextStyleBuilder {
 
     }
 }
+    }
+
+    var outlineColor: Int? = null
+        private set
+
+    var fontIndex: Int = 0
+        private set
+
+    fun withOutlineColor(color: Int): TextStyleBuilder {
+        outlineColor = color
+        return this
+    }
+
+    fun withFontIndex(index: Int): TextStyleBuilder {
+        fontIndex = index
+        return this
+    }
+}
