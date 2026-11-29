@@ -40,6 +40,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/add_text_done_tv"
         tools:visibility="visible" />
+<LinearLayout
+    android:id="@+id/meme_controls_row"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="6dp"
+    app:layout_constraintBottom_toTopOf="@+id/add_text_color_picker_recycler_view"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent">
+
+    <Button
+        android:id="@+id/btn_font_style"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Font: Sans"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/btn_color_fill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Inside Color"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/btn_color_outline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Outline Color"
+        android:textAllCaps="false" />
+</LinearLayout>
+
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/add_text_color_picker_recycler_view"
