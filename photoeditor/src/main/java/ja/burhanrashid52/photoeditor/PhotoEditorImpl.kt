@@ -84,6 +84,16 @@ internal class PhotoEditorImpl @SuppressLint("ClickableViewAccessibility") const
             mGraphicManager
         )
         textGraphic.buildView(text, styleBuilder)
+        textGraphic.buildView(text, styleBuilder)
+        val addedTextView = textGraphic.rootView.findViewById<TextView>(R.id.tvPhotoEditorText)
+        if (addedTextView is MemeTextView && styleBuilder != null) {
+            styleBuilder.outlineColor?.let { addedTextView.setStrokeColor(it) }
+            val fontTypes = arrayOf(Typeface.SANS_SERIF, Typeface.SERIF, Typeface.MONOSPACE)
+            val safeIndex = styleBuilder.fontIndex.coerceIn(0, fontTypes.lastIndex)
+            addedTextView.setTypeface(fontTypes[safeIndex], Typeface.BOLD)
+        }
+        addToEditor(textGraphic, position)
+
         addToEditor(textGraphic, position)
     }
 
