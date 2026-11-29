@@ -27,7 +27,18 @@ class TextEditorDialogFragment : DialogFragment() {
     private lateinit var mAddTextDoneTextView: TextView
     private lateinit var mInputMethodManager: InputMethodManager
     private var mColorCode = 0
+    private var mOutlineColorCode = Color.BLACK
+    private var mEditingOutline = false
+    private var mFontIndex = 0
+
     private var mTextEditorListener: TextEditorListener? = null
+    interface TextEditorListener {
+        fun onDone(inputText: String, colorCode: Int)
+        fun onDone(inputText: String, colorCode: Int, outlineColorCode: Int, fontIndex: Int) {
+            onDone(inputText, colorCode)
+        }
+    }
+
 
     interface TextEditorListener {
         fun onDone(inputText: String, colorCode: Int)
